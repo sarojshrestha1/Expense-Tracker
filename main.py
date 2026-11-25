@@ -10,6 +10,8 @@ def main():
         print("\n\t\t2. Veiw Expense")
         print("\n\t\t3. Delete Expense")
         print("\n\t\t4. Exit")
+        print("\n\t\t-------------------------------")
+
         #catching error
         try:
             choice=int(input("\n\t\t Please enter your choice: "))
@@ -38,8 +40,22 @@ def main():
             case _:
                 print("\n\t\tError")
 
+#creating a list 
+def load_expense():
+    try: 
+        with open("expense.json", 'r') as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        return []
+    
+expenses = load_expense()
+
+
 #creating function to add expense
 def add_expense():
+
+
     print("\n\t\t-------------------------------")
     print("\n\t\t\tAdd Expence")
     print("\n\t\t-------------------------------")
@@ -51,7 +67,7 @@ def add_expense():
         print("Enter amount in numbers not in words!")
         return
 
-    if amount <0:
+    if amount <= 0:
         print("Please enter positive number ") 
         return
     
@@ -59,16 +75,20 @@ def add_expense():
     category= input("Enter category: ")
     date= input("Enter date: ")
     description= input("Enter description: ")
-
-    expense ={
+    
+    
+    expense={
         "amount": amount,
         "category": category,
         "date": date,
         "description": description
     }
 
-    with open("expense.json", 'a') as file:
-        json.dump(expense, file)
+    #Adding the disctionary in the list
+    expenses.append(expense)
+
+    with open("expense.json", 'w') as file:
+        json.dump(expenses, file, indent=4)
         
     
 
