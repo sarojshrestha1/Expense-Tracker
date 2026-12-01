@@ -119,15 +119,42 @@ def view_expense():
         print("\n")
        
 
-   
-
-   
-
 #creating function to delete expense
 def delete_expense():
     print("\n\t\t-------------------------------")
     print("\n\t\t\tDelete Expence")
     print("\n\t\t-------------------------------")
+
+    try:
+        n= int(input("Enter the  index you wanna delete: ")) 
+
+    except ValueError:
+        print("Please enter in integer!")
+        return
+
+
+    try:
+        with open("expense.json", 'r') as file:
+            data=json.load(file) 
+    
+    except FileNotFoundError:
+        print("The file doesn't exist.")
+        return
+
+    if not data:
+        print("The file is empty")
+        return
+
+    if n>0 and n<=len(data):
+        data.pop(n-1)
+        print("The data was poped!")
+
+    else:
+        print("this index doesn't exist")
+
+    with open("expense.json", "w") as file:
+        json.dump(data, file, indent=4)
+    
 
 if __name__ == "__main__":
     main()
