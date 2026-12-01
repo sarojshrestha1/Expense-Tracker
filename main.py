@@ -110,13 +110,19 @@ def view_expense():
     if not data:
         print("The file is empty")
         return
-
+    total_expense=0
     for expense in data:
         print("amount: ",expense["amount"])
         print("category: ",expense["category"])
         print("date: ",expense["date"])
         print("description: ",expense["description"])
         print("\n")
+
+        total_expense += expense["amount"]
+    print("\n\t\t-------------------------------")
+    print("\t\tTotal Expense: ",total_expense)
+    print("\n\t\t-------------------------------")
+
        
 
 #creating function to delete expense

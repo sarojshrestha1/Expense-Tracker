@@ -4,5 +4,11 @@
         "category": "food",
         "date": "9-15",
         "description": "samosa"
+    },
+    {
+        "amount": 90.0,
+        "category": "food",
+        "date": "9-25",
+        "description": "khana"
     }
 ]
