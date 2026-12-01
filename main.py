@@ -96,7 +96,32 @@ def add_expense():
 def view_expense():
     print("\n\t\t-------------------------------")
     print("\n\t\t\tView Expence")
-    print("\n\t\t-------------------------------")     
+    print("\n\t\t-------------------------------")    
+
+
+    try:
+        with open("expense.json", 'r') as file:
+            data=json.load(file) 
+
+    except FileNotFoundError:
+        print("The file doesn't exist.")
+        return
+
+    if not data:
+        print("The file is empty")
+        return
+
+    for expense in data:
+        print("amount: ",expense["amount"])
+        print("category: ",expense["category"])
+        print("date: ",expense["date"])
+        print("description: ",expense["description"])
+        print("\n")
+       
+
+   
+
+   
 
 #creating function to delete expense
 def delete_expense():
